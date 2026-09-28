@@ -93,6 +93,11 @@ func nsecWalkWorker(zoneChan <-chan retryWrap[nameData, empty], refeedChan chan<
 func nsecWalkResolveWorker(wz *walkZone, thisRn rangeset.RangeEntry[dns.Name]) {
 	zone := wz.zone
 
+	if !dns.IsSubDomain(zone, thisRn.Start) || !dns.IsSubDomain(zone, thisRn.End) {
+		log.Printf("almost walked out of zone, range start %s, end %s", thisRn.Start, thisRn.End)
+		return
+	}
+
 	knownRanges := rangeset.NewRangeset(dns.Compare, zone, true)
 
 	full := rangeset.RangeEntry[dns.Name]{Start: zone, End: zone}
