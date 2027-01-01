@@ -80,6 +80,7 @@ var flags = map[string]*flagData{
 	"maybe_zone":        {description: `check whether "maybe-zone" names are zones`, function: maybeZone},
 	"zone_ns_ip":        {description: "map out zone<=>ns_ip for AXFR", function: extractZoneNsIP},
 	"zone_ns_ip_glue":   {description: "map out zone<=>ns_ip for parent_ns", function: extractZoneNsIPGlue},
+	"walk_e164":         {description: "walk e164.arpa. subdomains", function: walkE164},
 }
 
 var (
@@ -90,6 +91,7 @@ var (
 		"net_ns", "net_mx", "net_ip", "net_ptr",
 		"zone_ns_ip", "zone_ns_ip_glue",
 		"nsec_map", "zone_walk", "nsec3_walk", "zone_walk_results",
+		"walk_e164",
 		"axfr", "psl", "validate", "parent_map_pre", "parent_map", "parent_ns",
 		"unregistered", "spf", "spf_links",
 		"dmarc",
@@ -143,7 +145,7 @@ func getArgs() (*sql.DB, []func(*sql.DB)) {
 		os.Exit(1)
 	}
 
-	if !(anyFlagSet()) {
+	if !anyFlagSet() {
 		flag.Usage()
 		fmt.Fprint(os.Stderr, "\nenter at least one action to perform\n")
 		os.Exit(1)

@@ -277,3 +277,10 @@ CREATE TABLE IF NOT EXISTS parent_map
     parent_id   INTEGER NOT NULL REFERENCES parent_map_name(id),
     UNIQUE(child_id, parent_id)
 );
+
+CREATE TABLE IF NOT EXISTS e164_number
+(
+    id          INTEGER PRIMARY KEY,
+    num         TEXT UNIQUE NOT NULL,
+    wildcard    INTEGER NOT NULL
+);
