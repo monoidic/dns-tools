@@ -520,6 +520,8 @@ func printHashcat(start Nsec3Hash, rr *dns.NSEC3, zone string) {
 		}
 	}
 
+	zone = "." + zone[:len(zone)-1]
+
 	fmt.Printf("%s:%s:%s:%d\n%s: %s\n", strings.ToLower(startS), zone, rr.Salt.Hex(), rr.Iterations, startS, strings.Join(types, " "))
 	// vobfmi4g4v6metcfmmcpti7amjamke0t:.zone.ee::0
 	// hash:zone:salt:iterations
